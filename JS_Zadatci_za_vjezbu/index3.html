@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <h1>Counter</h1>
+    <p id="count">0</p>
+    <button id="plus">+</button>
+    <button id="minus">-</button>
+    <script>
+        const count = document.getElementById("count");
+        const plus = document.getElementById("plus");
+        const minus = document.getElementById("minus");
+
+        let br = 0;
+
+        plus.addEventListener("click", dodaj);
+        minus.addEventListener("click", oduzmi);
+        function dodaj(){
+            br++;
+            count.textContent = br;
+        }
+        function oduzmi(){
+            br--;
+            count.textContent = br;
+        }
+    </script>
+</body>
+</html>

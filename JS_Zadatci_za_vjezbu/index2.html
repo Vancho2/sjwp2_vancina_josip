@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #unos{
+
+        }
+        #counter{
+
+        }
+    </style>
+</head>
+<body>
+    <h1>Letter counter</h1>
+    <input type="text" id="unos">
+    <p id="counter">Broj slova će se ispisati ovdje</p>
+    <script>
+        const unos = document.getElementById("unos");
+        const counter = document.getElementById("counter");
+
+        unos.addEventListener("keydown", zamjeni);
+
+        function zamjeni(){
+            counter.textContent = "Broj slova je: " + unos.value.length;
+        }
+    </script>
+</body>
+</html>
