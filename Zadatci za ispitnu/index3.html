@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      button {
+        margin: 5px;
+      }
+      #pitanje {
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+      #novaIgra {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="pitanje"></p>
+    <button id="odgovor1"></button>
+    <button id="odgovor2"></button>
+    <button id="odgovor3"></button>
+    <button id="novaIgra">Nova igra</button>
+
+    <script>
+      /*Izradi kviz od pet pitanja. Svako pitanje ima tri ponuđena odgovora, od kojih je jedan točan.
+      Korisnik odgovara klikom na gumb.
+      Nakon odabira prikaži je li odgovor točan ili netočan.
+      Nakon 2 sekunde automatski prikaži sljedeće pitanje.
+      Na kraju prikaži broj točnih odgovora i gumb za novu igru.*/
+      const pitanja = [
+        {
+          pitanje: "Koji je glavni grad Hrvatske?",
+          odgovori: ["Zagreb", "Split", "Rijeka"],
+          tocanOdgovor: 0,
+        },
+        {
+          pitanje: "Koja je najveća planeta u Sunčevom sustavu?",
+          odgovori: ["Mars", "Jupiter", "Saturn"],
+          tocanOdgovor: 1,
+        },
+        {
+          pitanje: "Koja je najduža rijeka na svijetu?",
+          odgovori: ["Nil", "Amazon", "Yangtze"],
+          tocanOdgovor: 1,
+        },
+        {
+          pitanje: "Koji je kemijski simbol za zlato?",
+          odgovori: ["Au", "Ag", "Fe"],
+          tocanOdgovor: 0,
+        },
+        {
+          pitanje: "Koja je najviša planina na svijetu?",
+          odgovori: ["Kilimanjaro", "Everest", "Denali"],
+          tocanOdgovor: 1,
+        },
+      ];
+      const pitanjeElement = document.getElementById("pitanje");
+      const odgovor1Button = document.getElementById("odgovor1");
+      const odgovor2Button = document.getElementById("odgovor2");
+      const odgovor3Button = document.getElementById("odgovor3");
+      const novaIgraButton = document.getElementById("novaIgra");
+      let Bodovi = 0;
+      let i = 0;
+      let pitanje = pitanja[i];
+
+      pitanjeElement.innerHTML = pitanje.pitanje;
+      odgovor1Button.innerHTML = pitanje.odgovori[0];
+      odgovor2Button.innerHTML = pitanje.odgovori[1];
+      odgovor3Button.innerHTML = pitanje.odgovori[2];
+
+      let tocanOdgovorIndex = pitanje.tocanOdgovor;
+
+      if (i >= pitanja.length) {
+        i = 0;
+        novaIgraButton.style.display = "block";
+        alert("Ocjena" + Bodovi + "/5");
+      }
+
+      odgovor1Button.addEventListener("click", () => {
+        if (0 === tocanOdgovorIndex) {
+          Bodovi++;
+          i++;
+          UcitajNovaPitanja();
+        } else {
+          i++;
+          UcitajNovaPitanja();
+        }
+
+        if (i >= pitanja.length) {
+          i = 0;
+          novaIgraButton.style.display = "block";
+          alert("Ocjena" + Bodovi + "/5");
+        }
+      });
+      odgovor2Button.addEventListener("click", () => {
+        if (1 === tocanOdgovorIndex) {
+          Bodovi++;
+          i++;
+          UcitajNovaPitanja();
+        } else {
+          i++;
+          UcitajNovaPitanja();
+        }
+        if (i >= pitanja.length) {
+          i = 0;
+          novaIgraButton.style.display = "block";
+          alert("Ocjena" + Bodovi + "/5");
+        }
+      });
+      odgovor3Button.addEventListener("click", () => {
+        if (2 === tocanOdgovorIndex) {
+          Bodovi++;
+          i++;
+          UcitajNovaPitanja();
+        } else {
+          i++;
+          UcitajNovaPitanja();
+        }
+        if (i >= pitanja.length) {
+          i = 0;
+          novaIgraButton.style.display = "block";
+          alert("Ocjena" + Bodovi + "/5");
+        }
+      });
+
+      novaIgraButton.addEventListener("click", () => {
+        i = 0;
+        novaIgraButton.style.display = "none";
+        UcitajNovaPitanja();
+      });
+      function UcitajNovaPitanja() {
+        pitanje = pitanja[i];
+
+        pitanjeElement.textContent = pitanje.pitanje;
+        odgovor1Button.textContent = pitanje.odgovori[0];
+        odgovor2Button.textContent = pitanje.odgovori[1];
+        odgovor3Button.textContent = pitanje.odgovori[2];
+
+        tocanOdgovorIndex = pitanje.tocanOdgovor;
+      }
+    </script>
+  </body>
+</html>

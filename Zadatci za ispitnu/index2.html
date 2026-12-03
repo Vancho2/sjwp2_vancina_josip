@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #act {
+        width: 200px;
+        height: 200px;
+        background-color: red;
+      }
+      #start {
+        width: 100px;
+        height: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="start">Start</button>
+    <button id="act">Klikni kad se promjeni boja</button>
+    <script>
+      const startButton = document.getElementById("start");
+      const actButton = document.getElementById("act");
+
+      startButton.addEventListener("click", () => {
+        actButton.style.backgroundColor = "red";
+        const randomDelay = Math.floor(Math.random() * 3000) + 2000; // Random delay between 2-5 seconds
+
+        setTimeout(() => {
+          actButton.style.backgroundColor = "green";
+          const startTime = Date.now();
+
+          actButton.addEventListener("click", function handleClick() {
+            if (Date.now() - startTime < 0) {
+              alert("Prebrzo!");
+            } else {
+              const reactionTime = Date.now() - startTime;
+              alert(`Vrijeme reakcije: ${reactionTime} ms`);
+            }
+            actButton.removeEventListener("click", handleClick);
+          });
+        }, randomDelay);
+      });
+      actButton.addEventListener("click", () => {
+        if (actButton.style.backgroundColor === "red") {
+          alert("Prebrzo!");
+        }
+      });
+    </script>
+  </body>
+</html>
