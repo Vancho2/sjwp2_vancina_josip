@@ -23,13 +23,7 @@
     <button id="odgovor2"></button>
     <button id="odgovor3"></button>
     <button id="novaIgra">Nova igra</button>
-
     <script>
-      /*Izradi kviz od pet pitanja. Svako pitanje ima tri ponuđena odgovora, od kojih je jedan točan.
-      Korisnik odgovara klikom na gumb.
-      Nakon odabira prikaži je li odgovor točan ili netočan.
-      Nakon 2 sekunde automatski prikaži sljedeće pitanje.
-      Na kraju prikaži broj točnih odgovora i gumb za novu igru.*/
       const pitanja = [
         {
           pitanje: "Koji je glavni grad Hrvatske?",
@@ -72,12 +66,6 @@
       odgovor3Button.innerHTML = pitanje.odgovori[2];
 
       let tocanOdgovorIndex = pitanje.tocanOdgovor;
-
-      if (i >= pitanja.length) {
-        i = 0;
-        novaIgraButton.style.display = "block";
-        alert("Ocjena" + Bodovi + "/5");
-      }
 
       odgovor1Button.addEventListener("click", () => {
         if (0 === tocanOdgovorIndex) {
@@ -125,7 +113,6 @@
           alert("Ocjena" + Bodovi + "/5");
         }
       });
-
       novaIgraButton.addEventListener("click", () => {
         i = 0;
         novaIgraButton.style.display = "none";
